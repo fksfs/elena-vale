@@ -1,0 +1,1995 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Премиальный сайт-портфолио семейного фотографа: тёплые истории, деликатная режиссура и аккуратный визуальный стиль.">
+  <title>Elena Vale | Семейный фотограф</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --bg: #f7f1ea;
+  --bg-soft: #fbf7f1;
+  --surface: rgba(255, 250, 245, 0.8);
+  --surface-strong: #fffaf5;
+  --surface-deep: #f0e4d7;
+  --text: #2e241f;
+  --muted: #6e5f56;
+  --line: rgba(102, 81, 65, 0.15);
+  --accent: #be9170;
+  --accent-strong: #9c6d4c;
+  --shadow: 0 24px 60px rgba(60, 39, 21, 0.12);
+  --shadow-soft: 0 14px 30px rgba(60, 39, 21, 0.08);
+  --radius-xl: 32px;
+  --radius-lg: 24px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --container: 1180px;
+  --header-height: 92px;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: var(--font-body);
+  color: var(--text);
+  background:
+    radial-gradient(circle at top right, rgba(214, 189, 168, 0.28), transparent 28%),
+    linear-gradient(180deg, #f9f4ed 0%, #f7f1ea 52%, #fbf7f1 100%);
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body.menu-open,
+body.lightbox-open {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+input,
+textarea {
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid transparent;
+}
+
+h1,
+h2,
+h3,
+p,
+blockquote,
+figure,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+section,
+footer {
+  scroll-margin-top: calc(var(--header-height) + 20px);
+}
+
+.container {
+  width: min(calc(100% - 2rem), var(--container));
+  margin: 0 auto;
+}
+
+.section {
+  padding: clamp(4.75rem, 8vw, 7rem) 0;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+
+.section-head {
+  max-width: 760px;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+.section-head.centered {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.section-head h2,
+.about-copy h2,
+.contact-copy h2,
+.hero-panel h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.section-head h2,
+.about-copy h2,
+.contact-copy h2 {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  margin-bottom: 1.25rem;
+}
+
+.section-head p,
+.about-copy p,
+.contact-copy p,
+.hero-text,
+.service-description,
+.review-text {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 54px;
+  padding: 0.9rem 1.5rem;
+  border-radius: 999px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  transform: translateY(-2px);
+}
+
+.button-primary {
+  background: linear-gradient(135deg, #c99c79 0%, #ae7956 100%);
+  color: #fff;
+  box-shadow: 0 18px 35px rgba(153, 104, 71, 0.24);
+}
+
+.button-secondary {
+  border: 1px solid rgba(255, 250, 245, 0.55);
+  background: rgba(255, 250, 245, 0.14);
+  color: #fffaf5;
+  backdrop-filter: blur(10px);
+}
+
+.button-wide {
+  width: 100%;
+}
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+  padding: 1rem 0;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease, padding 0.25s ease;
+}
+
+.site-header.scrolled {
+  background: rgba(247, 241, 234, 0.82);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 10px 30px rgba(64, 44, 28, 0.08);
+  padding: 0.7rem 0;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 60px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: #fffaf5;
+  background: linear-gradient(135deg, #c69a73, #9f6f4f);
+  box-shadow: var(--shadow-soft);
+}
+
+.brand-text {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.brand-text strong {
+  font-size: 0.98rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.brand-text small {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.35rem;
+}
+
+.nav-link {
+  position: relative;
+  padding: 0.8rem 1rem;
+  border-radius: 999px;
+  color: rgba(46, 36, 31, 0.82);
+  font-size: 0.95rem;
+  transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 1rem 0.55rem;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link.active {
+  color: var(--text);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.nav-link-accent {
+  background: rgba(190, 145, 112, 0.14);
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3rem;
+  width: 3rem;
+  height: 3rem;
+  padding: 0.65rem;
+  border-radius: 50%;
+  background: rgba(255, 250, 245, 0.68);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-soft);
+}
+
+.nav-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--text);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+body.menu-open .nav-toggle span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+body.menu-open .nav-toggle span:nth-child(2) {
+  opacity: 0;
+}
+
+body.menu-open .nav-toggle span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: clamp(8rem, 13vw, 10rem) 0 clamp(4rem, 7vw, 5rem);
+  color: #fffaf5;
+  background:
+    linear-gradient(120deg, rgba(27, 19, 15, 0.76), rgba(43, 30, 24, 0.48)),
+    url("https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1800&q=80") center/cover no-repeat;
+  overflow: hidden;
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero::before {
+  width: 26rem;
+  height: 26rem;
+  top: -6rem;
+  right: -4rem;
+  background: radial-gradient(circle, rgba(255, 238, 223, 0.2) 0%, rgba(255, 238, 223, 0) 70%);
+}
+
+.hero::after {
+  width: 20rem;
+  height: 20rem;
+  bottom: -7rem;
+  left: -5rem;
+  background: radial-gradient(circle, rgba(245, 198, 162, 0.22) 0%, rgba(245, 198, 162, 0) 68%);
+}
+
+.hero-grid,
+.about-grid,
+.testimonials-layout,
+.contact-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.7fr);
+  gap: clamp(1.75rem, 4vw, 4rem);
+  align-items: center;
+}
+
+.hero-copy {
+  max-width: 720px;
+}
+
+.hero-copy h1 {
+  margin-bottom: 1.4rem;
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 10vw, 6.4rem);
+  font-weight: 600;
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.hero-text {
+  max-width: 42rem;
+  color: rgba(255, 250, 245, 0.84);
+  font-size: clamp(1rem, 2vw, 1.08rem);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 2rem 0 2.3rem;
+}
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.stat-card {
+  min-width: 150px;
+  padding: 1rem 1.15rem;
+  border: 1px solid rgba(255, 250, 245, 0.18);
+  border-radius: var(--radius-md);
+  background: rgba(255, 250, 245, 0.09);
+  backdrop-filter: blur(12px);
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.stat-card span {
+  color: rgba(255, 250, 245, 0.78);
+  font-size: 0.94rem;
+}
+
+.hero-panel {
+  padding: clamp(1.75rem, 4vw, 2.5rem);
+  border: 1px solid rgba(255, 250, 245, 0.16);
+  border-radius: var(--radius-xl);
+  background: rgba(250, 243, 236, 0.1);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
+}
+
+.panel-label {
+  margin-bottom: 0.8rem;
+  color: rgba(255, 250, 245, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+}
+
+.hero-panel h2 {
+  margin-bottom: 1.35rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.panel-list {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.panel-list li {
+  position: relative;
+  padding-left: 1.45rem;
+  color: rgba(255, 250, 245, 0.82);
+  line-height: 1.65;
+}
+
+.panel-list li::before {
+  content: "";
+  position: absolute;
+  top: 0.7rem;
+  left: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: rgba(255, 229, 205, 0.85);
+}
+
+.panel-note {
+  margin-top: 1.5rem;
+  color: rgba(255, 250, 245, 0.68);
+  font-size: 0.94rem;
+}
+
+.about-grid {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+
+.about-media,
+.about-copy,
+.contact-copy,
+.contact-form,
+.service-card,
+.reviews-slider,
+.gallery-item,
+.about-point,
+.contact-card {
+  min-width: 0;
+}
+
+.about-media {
+  position: relative;
+}
+
+.about-photo-frame {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+  background: #efe2d7;
+}
+
+.floating-card {
+  position: absolute;
+  right: -1rem;
+  bottom: 1.4rem;
+  display: grid;
+  gap: 0.35rem;
+  width: min(280px, calc(100% - 1.5rem));
+  padding: 1.1rem 1.15rem;
+  border: 1px solid rgba(255, 250, 245, 0.5);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 250, 245, 0.86);
+  box-shadow: var(--shadow-soft);
+}
+
+.floating-card strong {
+  font-size: 1rem;
+}
+
+.floating-card span {
+  color: var(--muted);
+  line-height: 1.55;
+  font-size: 0.92rem;
+}
+
+.about-copy {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.about-points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 0.6rem;
+}
+
+.about-point {
+  display: grid;
+  gap: 0.45rem;
+  padding: 1.3rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.about-point strong {
+  font-size: 1rem;
+}
+
+.about-point span {
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: 0.93rem;
+}
+
+.about-quote {
+  padding: 1.45rem 1.5rem;
+  border-left: 4px solid var(--accent);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: rgba(190, 145, 112, 0.08);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  line-height: 1.3;
+}
+
+.portfolio {
+  background: linear-gradient(180deg, rgba(255, 250, 245, 0.54) 0%, rgba(255, 250, 245, 0.9) 100%);
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(210px, 250px);
+  gap: 1rem;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #e8d8cb;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+}
+
+.gallery-item img {
+  transition: transform 0.45s ease, filter 0.45s ease;
+}
+
+.gallery-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(32, 22, 17, 0.02) 30%, rgba(32, 22, 17, 0.62) 100%);
+}
+
+.gallery-item figcaption {
+  position: absolute;
+  inset: auto 1.1rem 1.05rem;
+  z-index: 1;
+  display: grid;
+  gap: 0.25rem;
+  color: #fffaf5;
+}
+
+.gallery-item figcaption strong {
+  font-size: 1.05rem;
+}
+
+.gallery-item figcaption span {
+  color: rgba(255, 250, 245, 0.78);
+  font-size: 0.87rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.gallery-item:hover img,
+.gallery-item:focus-within img {
+  transform: scale(1.04);
+  filter: saturate(1.08);
+}
+
+.gallery-item-wide {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.gallery-item-tall {
+  grid-row: span 2;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.service-card {
+  display: grid;
+  gap: 1.1rem;
+  padding: 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: rgba(255, 250, 245, 0.88);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.service-card:hover,
+.service-card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+  border-color: rgba(190, 145, 112, 0.28);
+}
+
+.service-card-featured {
+  background: linear-gradient(180deg, rgba(255, 250, 245, 0.98), rgba(245, 234, 222, 0.96));
+  border-color: rgba(190, 145, 112, 0.28);
+}
+
+.service-tag {
+  width: fit-content;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(190, 145, 112, 0.15);
+  color: var(--accent-strong);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.service-card h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.25rem);
+  line-height: 0.96;
+}
+
+.service-list {
+  display: grid;
+  gap: 0.72rem;
+}
+
+.service-list li {
+  position: relative;
+  padding-left: 1.4rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.service-list li::before {
+  content: "";
+  position: absolute;
+  top: 0.65rem;
+  left: 0;
+  width: 0.44rem;
+  height: 0.44rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.service-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+}
+
+.service-footer strong {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.service-footer a {
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.testimonials {
+  background:
+    radial-gradient(circle at top left, rgba(225, 201, 183, 0.34), transparent 28%),
+    linear-gradient(180deg, #fffaf5 0%, #f8f1e8 100%);
+}
+
+.testimonials-layout {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+
+.reviews-slider {
+  position: relative;
+  padding: clamp(1.5rem, 4vw, 2rem);
+  border: 1px solid rgba(190, 145, 112, 0.18);
+  border-radius: var(--radius-xl);
+  background: rgba(255, 250, 245, 0.8);
+  box-shadow: var(--shadow);
+}
+
+.slider-viewport {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.slider-track {
+  display: flex;
+  transition: transform 0.45s ease;
+  will-change: transform;
+}
+
+.review-slide {
+  flex: 0 0 100%;
+  display: grid;
+  gap: 1.5rem;
+  min-height: 320px;
+  padding: clamp(1.3rem, 4vw, 2rem);
+}
+
+.review-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+  line-height: 1.18;
+  color: var(--text);
+}
+
+.review-author {
+  display: grid;
+  gap: 0.22rem;
+}
+
+.review-author strong {
+  font-size: 1rem;
+}
+
+.review-author span {
+  color: var(--muted);
+}
+
+.slider-arrow {
+  position: absolute;
+  top: 1rem;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fffaf5;
+  color: var(--text);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.slider-arrow:hover,
+.slider-arrow:focus-visible {
+  transform: translateY(-2px);
+  background: #f4e9dd;
+}
+
+.slider-prev {
+  right: 4.8rem;
+}
+
+.slider-next {
+  right: 1rem;
+}
+
+.slider-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+
+.slider-dot {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: rgba(156, 109, 76, 0.22);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.slider-dot.active {
+  background: var(--accent-strong);
+  transform: scale(1.12);
+}
+
+.contact-grid {
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: start;
+}
+
+.contact-copy {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.contact-cards {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.contact-card {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.15rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: rgba(255, 250, 245, 0.8);
+  box-shadow: var(--shadow-soft);
+}
+
+.contact-card span {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.contact-form {
+  display: grid;
+  gap: 1.1rem;
+  padding: clamp(1.4rem, 4vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: rgba(255, 250, 245, 0.92);
+  box-shadow: var(--shadow);
+}
+
+.form-field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.form-field label {
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.form-field input,
+.form-field textarea {
+  padding: 1rem 1.05rem;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--text);
+  border-color: rgba(102, 81, 65, 0.12);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  resize: vertical;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: rgba(156, 109, 76, 0.48);
+  box-shadow: 0 0 0 4px rgba(190, 145, 112, 0.14);
+}
+
+.field-error {
+  min-height: 1.1rem;
+  color: #a35140;
+  font-size: 0.84rem;
+}
+
+.form-field.invalid input,
+.form-field.invalid textarea {
+  border-color: rgba(163, 81, 64, 0.55);
+  background: #fff7f4;
+}
+
+.form-status {
+  min-height: 1.4rem;
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.button-primary.is-loading {
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.site-footer {
+  padding: 1.5rem 0 2.5rem;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.footer-inner p {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: rgba(18, 13, 10, 0.88);
+  backdrop-filter: blur(10px);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox-figure {
+  display: grid;
+  gap: 0.85rem;
+  max-width: min(100%, 980px);
+  margin: 0 auto;
+}
+
+.lightbox-image {
+  width: min(100%, 980px);
+  max-width: 100%;
+  height: min(72vh, 760px);
+  border-radius: 26px;
+  background: #d8c1ae;
+  object-fit: cover;
+}
+
+.lightbox-caption {
+  color: rgba(255, 250, 245, 0.9);
+  text-align: center;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lightbox-close,
+.lightbox-nav {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  color: #fffaf5;
+  background: rgba(255, 250, 245, 0.12);
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+.lightbox-close:hover,
+.lightbox-close:focus-visible,
+.lightbox-nav:hover,
+.lightbox-nav:focus-visible {
+  transform: translateY(-2px);
+  background: rgba(255, 250, 245, 0.2);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.delay-1 {
+  transition-delay: 0.08s;
+}
+
+.delay-2 {
+  transition-delay: 0.16s;
+}
+
+@media (max-width: 1080px) {
+  .hero-grid,
+  .about-grid,
+  .testimonials-layout,
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-panel,
+  .reviews-slider {
+    max-width: 760px;
+  }
+
+  .about-points,
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .portfolio-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gallery-item-wide {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 860px) {
+  :root {
+    --header-height: 84px;
+  }
+
+  .site-nav {
+    position: absolute;
+    top: calc(100% + 0.7rem);
+    right: 1rem;
+    left: 1rem;
+    display: grid;
+    gap: 0.35rem;
+    padding: 0.8rem;
+    border: 1px solid rgba(102, 81, 65, 0.1);
+    border-radius: 24px;
+    background: rgba(255, 250, 245, 0.95);
+    box-shadow: var(--shadow);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+  }
+
+  body.menu-open .site-nav {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .header-inner {
+    position: relative;
+  }
+
+  .nav-link::after {
+    inset: auto 1rem 0.35rem;
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  .hero-copy h1 {
+    max-width: 14ch;
+  }
+
+  .reviews-slider {
+    padding-top: 4.3rem;
+  }
+
+  .slider-prev {
+    right: 4.5rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding: 4.25rem 0;
+  }
+
+  .container {
+    width: min(calc(100% - 1.25rem), var(--container));
+  }
+
+  .hero {
+    padding-top: 7rem;
+  }
+
+  .hero-actions,
+  .hero-stats,
+  .service-footer,
+  .footer-inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .button,
+  .service-footer a {
+    width: 100%;
+  }
+
+  .about-points,
+  .services-grid,
+  .contact-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gallery-item-wide,
+  .gallery-item-tall {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+
+  .floating-card {
+    right: 0.75rem;
+    left: 0.75rem;
+    width: auto;
+  }
+
+  .lightbox {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .lightbox-nav {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-copy h1,
+  .section-head h2,
+  .about-copy h2,
+  .contact-copy h2 {
+    text-wrap: initial;
+  }
+
+  .brand-text strong {
+    font-size: 0.9rem;
+  }
+
+  .brand-text small {
+    font-size: 0.76rem;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .review-slide {
+    min-height: 0;
+    padding: 1rem 0.2rem 0.5rem;
+  }
+
+  .slider-prev {
+    right: 4rem;
+  }
+
+  .slider-arrow {
+    top: 0.7rem;
+    width: 2.8rem;
+    height: 2.8rem;
+  }
+
+  .lightbox-image {
+    height: min(60vh, 420px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+</style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#hero" aria-label="Elena Vale, перейти на главный экран">
+        <span class="brand-mark">E</span>
+        <span class="brand-text">
+          <strong>Elena Vale</strong>
+          <small>семейный фотограф</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <a class="nav-link active" href="#hero">Главная</a>
+        <a class="nav-link" href="#about">О фотографе</a>
+        <a class="nav-link" href="#portfolio">Портфолио</a>
+        <a class="nav-link" href="#services">Услуги</a>
+        <a class="nav-link" href="#testimonials">Отзывы</a>
+        <a class="nav-link nav-link-accent" href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section-observe" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Премиальная семейная съёмка</p>
+          <h1>Кадры, в которых остаются близость, свет и настоящее тепло.</h1>
+          <p class="hero-text">
+            Снимаю семейные истории мягко и деликатно: без суеты, с вниманием к деталям, атмосфере и тем эмоциям,
+            которые хочется сохранить на долгие годы.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#portfolio">Смотреть портфолио</a>
+            <a class="button button-secondary" href="#contacts">Забронировать дату</a>
+          </div>
+
+          <div class="hero-stats">
+            <article class="stat-card">
+              <strong>8+</strong>
+              <span>лет опыта</span>
+            </article>
+            <article class="stat-card">
+              <strong>240</strong>
+              <span>семейных историй</span>
+            </article>
+            <article class="stat-card">
+              <strong>10</strong>
+              <span>дней до готовности</span>
+            </article>
+          </div>
+        </div>
+
+        <aside class="hero-panel reveal delay-1" aria-label="Преимущества съёмки">
+          <p class="panel-label">Съёмка под ключ</p>
+          <h2>Уютный и продуманный процесс без перегруза.</h2>
+          <ul class="panel-list">
+            <li>подбор локации и времени под мягкий свет</li>
+            <li>помощь с образами для всей семьи</li>
+            <li>спокойная режиссура без неестественных поз</li>
+            <li>онлайн-галерея и авторская ретушь</li>
+          </ul>
+          <p class="panel-note">Москва и выездные съёмки по России</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section about section-observe" id="about">
+      <div class="container about-grid">
+        <div class="about-media reveal">
+          <div class="about-photo-frame">
+            <img
+              src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1200&q=80"
+              alt="Портрет семейного фотографа Елены"
+              loading="lazy"
+            >
+          </div>
+          <div class="floating-card">
+            <strong>Эстетика тихой роскоши</strong>
+            <span>мягкий свет, спокойные оттенки, искренние кадры</span>
+          </div>
+        </div>
+
+        <div class="about-copy reveal delay-1">
+          <p class="eyebrow">О фотографе</p>
+          <h2>Я снимаю семьи так, чтобы на фотографиях оставались не позы, а чувство дома.</h2>
+          <p>
+            Меня зовут Елена. Я работаю с семьями, которые ценят естественность, красоту деталей и спокойную атмосферу.
+            Для меня важно, чтобы каждый кадр был не только эстетичным, но и живым: с дыханием момента, нежностью
+            жестов и вашим настоящим настроением.
+          </p>
+          <p>
+            Перед съёмкой мы продумываем всё важное: образы, локацию, цвет, ритм и сценарий. В день встречи вам остаётся
+            просто быть рядом друг с другом, а я аккуратно превращаю это в историю.
+          </p>
+
+          <div class="about-points">
+            <article class="about-point">
+              <strong>Подготовка</strong>
+              <span>подбираю маршрут, референсы и стилистику под вашу семью</span>
+            </article>
+            <article class="about-point">
+              <strong>Комфорт</strong>
+              <span>мягко направляю в кадре и не превращаю съёмку в постановку</span>
+            </article>
+            <article class="about-point">
+              <strong>Результат</strong>
+              <span>получаете галерею, которую хочется пересматривать вместе</span>
+            </article>
+          </div>
+
+          <blockquote class="about-quote">
+            «Самые ценные фотографии обычно рождаются там, где вам спокойно и хорошо друг с другом».
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="section portfolio section-observe" id="portfolio">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Портфолио</p>
+          <h2>Истории, снятые с воздухом, теплом и вниманием к каждому жесту.</h2>
+          <p>
+            От уютных домашних серий до прогулок на закате: каждая съёмка строится вокруг света, настроения и вашей
+            естественной близости.
+          </p>
+        </div>
+
+        <div class="portfolio-grid">
+          <figure class="gallery-item gallery-item-wide reveal" data-title="Утро дома" data-full="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1800&q=80">
+            <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1200&q=80" alt="Семья проводит уютное утро дома" loading="lazy">
+            <figcaption>
+              <strong>Утро дома</strong>
+              <span>домашняя серия</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item reveal" data-title="Прогулка в саду" data-full="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1800&q=80">
+            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80" alt="Пара на прогулке в саду" loading="lazy">
+            <figcaption>
+              <strong>Прогулка в саду</strong>
+              <span>вечерний свет</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item reveal" data-title="Нежность в ожидании" data-full="https://images.unsplash.com/photo-1492724441997-5dc865305da7?auto=format&fit=crop&w=1800&q=80">
+            <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7?auto=format&fit=crop&w=1200&q=80" alt="Будущая мама в светлом платье" loading="lazy">
+            <figcaption>
+              <strong>Нежность в ожидании</strong>
+              <span>maternity session</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item reveal" data-title="Мама и дочь" data-full="https://plus.unsplash.com/premium_photo-1772058731899-17674958c8fd?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=80&w=1800">
+            <img src="https://plus.unsplash.com/premium_photo-1772058731899-17674958c8fd?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=80&w=1200" alt="Мама с дочкой в тёплом солнечном свете" loading="lazy">
+            <figcaption>
+              <strong>Мама и дочь</strong>
+              <span>тихая близость</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item gallery-item-tall reveal" data-title="Семейный пикник" data-full="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1800&q=80">
+            <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1200&q=80" alt="Семья на пикнике на природе" loading="lazy">
+            <figcaption>
+              <strong>Семейный пикник</strong>
+              <span>летний выезд</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item reveal" data-title="Светлое детство" data-full="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=1800&q=80">
+            <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=1200&q=80" alt="Ребёнок играет в лучах солнца" loading="lazy">
+            <figcaption>
+              <strong>Светлое детство</strong>
+              <span>игра и свобода</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item reveal" data-title="Объятия на закате" data-full="https://images.unsplash.com/photo-1518623489648-a173ef7824f3?auto=format&fit=crop&w=1800&q=80">
+            <img src="https://images.unsplash.com/photo-1518623489648-a173ef7824f3?auto=format&fit=crop&w=1200&q=80" alt="Родители с ребёнком на фоне заката" loading="lazy">
+            <figcaption>
+              <strong>Объятия на закате</strong>
+              <span>семейная прогулка</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item reveal" data-title="Праздник дома" data-full="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1800&q=80">
+            <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1200&q=80" alt="Семья отмечает праздник за столом" loading="lazy">
+            <figcaption>
+              <strong>Праздник дома</strong>
+              <span>семейный вечер</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services section-observe" id="services">
+      <div class="container">
+        <div class="section-head centered reveal">
+          <p class="eyebrow">Услуги</p>
+          <h2>Форматы съёмки для семей, которым важны комфорт и выразительный результат.</h2>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <p class="service-tag">мини</p>
+            <h3>Short Story</h3>
+            <p class="service-description">Для обновления семейного архива, короткой прогулки или уютной домашней серии.</p>
+            <ul class="service-list">
+              <li>до 45 минут съёмки</li>
+              <li>1 локация</li>
+              <li>25 фотографий в авторской обработке</li>
+              <li>готовность до 7 дней</li>
+            </ul>
+            <div class="service-footer">
+              <strong>12 000 ₽</strong>
+              <a href="#contacts">Запросить дату</a>
+            </div>
+          </article>
+
+          <article class="service-card service-card-featured reveal delay-1">
+            <p class="service-tag">популярный</p>
+            <h3>Family Signature</h3>
+            <p class="service-description">Продуманный формат для семьи: достаточно времени на спокойный ритм и красивые детали.</p>
+            <ul class="service-list">
+              <li>до 90 минут съёмки</li>
+              <li>2 образа или 2 близкие локации</li>
+              <li>60 фотографий в авторской обработке</li>
+              <li>персональная консультация по подготовке</li>
+            </ul>
+            <div class="service-footer">
+              <strong>18 000 ₽</strong>
+              <a href="#contacts">Получить консультацию</a>
+            </div>
+          </article>
+
+          <article class="service-card reveal delay-2">
+            <p class="service-tag">премиум</p>
+            <h3>Legacy Day</h3>
+            <p class="service-description">Большая история о семье: прогулка, дом, ужин, детали пространства и атмосферы дня.</p>
+            <ul class="service-list">
+              <li>до 3 часов съёмки</li>
+              <li>несколько сценариев внутри дня</li>
+              <li>120 фотографий в авторской обработке</li>
+              <li>подарочная печатная мини-серия</li>
+            </ul>
+            <div class="service-footer">
+              <strong>31 000 ₽</strong>
+              <a href="#contacts">Обсудить проект</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section testimonials section-observe" id="testimonials">
+      <div class="container testimonials-layout">
+        <div class="section-head reveal">
+          <p class="eyebrow">Отзывы</p>
+          <h2>Съёмка остаётся в памяти не только результатом, но и состоянием внутри процесса.</h2>
+          <p>
+            Для меня важно, чтобы вы чувствовали себя спокойно, уверенно и красиво. Поэтому отзывы чаще всего не только
+            о фотографиях, но и о том, как мягко и легко проходит сама встреча.
+          </p>
+        </div>
+
+        <div class="reviews-slider reveal delay-1" aria-label="Отзывы клиентов">
+          <button class="slider-arrow slider-prev" type="button" aria-label="Предыдущий отзыв">&larr;</button>
+          <div class="slider-viewport">
+            <div class="slider-track">
+              <article class="review-slide">
+                <p class="review-text">
+                  «Мы очень боялись, что дети быстро устанут, но всё прошло настолько легко, что они даже не заметили,
+                  как закончилась съёмка. Фотографии получились невероятно живыми и благородными по цвету».
+                </p>
+                <div class="review-author">
+                  <strong>Анна и Максим</strong>
+                  <span>семейная прогулка в парке</span>
+                </div>
+              </article>
+
+              <article class="review-slide">
+                <p class="review-text">
+                  «Это не просто красивые кадры, а ощущение нашего дома и нас самих. Всё продумано: от рекомендаций по
+                  одежде до очень деликатной работы с эмоциями в кадре».
+                </p>
+                <div class="review-author">
+                  <strong>Екатерина</strong>
+                  <span>домашняя lifestyle-сессия</span>
+                </div>
+              </article>
+
+              <article class="review-slide">
+                <p class="review-text">
+                  «Пожалуй, впервые фотосессия ощущалась как красивое семейное время, а не как задача. В итоге получили
+                  кадры, которые действительно хочется распечатать и хранить».
+                </p>
+                <div class="review-author">
+                  <strong>Мария и Артём</strong>
+                  <span>съёмка в ожидании малыша</span>
+                </div>
+              </article>
+            </div>
+          </div>
+          <button class="slider-arrow slider-next" type="button" aria-label="Следующий отзыв">&rarr;</button>
+          <div class="slider-dots" aria-label="Навигация по отзывам"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contacts section-observe" id="contacts">
+      <div class="container contact-grid">
+        <div class="contact-copy reveal">
+          <p class="eyebrow">Контакты</p>
+          <h2>Если вам близка такая эстетика, давайте спланируем вашу семейную историю.</h2>
+          <p>
+            Напишите несколько слов о вашей семье, желаемом формате и ориентировочной дате. Я свяжусь с вами, предложу
+            подходящий сценарий и помогу подготовить съёмку так, чтобы всё прошло спокойно и красиво.
+          </p>
+
+          <div class="contact-cards">
+            <article class="contact-card">
+              <strong>География</strong>
+              <span>Москва, Подмосковье и выездные проекты</span>
+            </article>
+            <article class="contact-card">
+              <strong>Ответ</strong>
+              <span>обычно в течение одного рабочего дня</span>
+            </article>
+            <article class="contact-card">
+              <strong>Формат</strong>
+              <span>консультация, подбор образов и съёмка под ключ</span>
+            </article>
+          </div>
+        </div>
+
+        <form class="contact-form reveal delay-1" novalidate>
+          <div class="form-field">
+            <label for="name">Имя</label>
+            <input id="name" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name">
+            <span class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="phone">Телефон</label>
+            <input id="phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel">
+            <span class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="message">Сообщение</label>
+            <textarea id="message" name="message" rows="5" placeholder="Расскажите о семье, формате съёмки и желаемой дате"></textarea>
+            <span class="field-error" aria-live="polite"></span>
+          </div>
+
+          <button class="button button-primary button-wide" type="submit">Отправить запрос</button>
+          <p class="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Elena Vale Photography</p>
+      <span>Семейные истории в мягком свете</span>
+    </div>
+  </footer>
+
+  <div class="lightbox" hidden>
+    <button class="lightbox-close" type="button" aria-label="Закрыть просмотр">&times;</button>
+    <button class="lightbox-nav lightbox-prev" type="button" aria-label="Предыдущее фото">&#10094;</button>
+    <figure class="lightbox-figure">
+      <img class="lightbox-image" src="" alt="">
+      <figcaption class="lightbox-caption"></figcaption>
+    </figure>
+    <button class="lightbox-nav lightbox-next" type="button" aria-label="Следующее фото">&#10095;</button>
+  </div>
+
+  <script>
+const body = document.body;
+const header = document.querySelector(".site-header");
+const navToggle = document.querySelector(".nav-toggle");
+const siteNav = document.querySelector(".site-nav");
+const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+const sections = Array.from(document.querySelectorAll(".section-observe"));
+const revealItems = Array.from(document.querySelectorAll(".reveal"));
+
+const lightbox = document.querySelector(".lightbox");
+const lightboxImage = document.querySelector(".lightbox-image");
+const lightboxCaption = document.querySelector(".lightbox-caption");
+const lightboxClose = document.querySelector(".lightbox-close");
+const lightboxPrev = document.querySelector(".lightbox-prev");
+const lightboxNext = document.querySelector(".lightbox-next");
+const galleryItems = Array.from(document.querySelectorAll(".gallery-item"));
+
+const sliderTrack = document.querySelector(".slider-track");
+const reviewSlides = Array.from(document.querySelectorAll(".review-slide"));
+const sliderDots = document.querySelector(".slider-dots");
+const sliderPrev = document.querySelector(".slider-prev");
+const sliderNext = document.querySelector(".slider-next");
+const sliderRoot = document.querySelector(".reviews-slider");
+
+const contactForm = document.querySelector(".contact-form");
+const formStatus = document.querySelector(".form-status");
+
+let currentGalleryIndex = 0;
+let currentSlideIndex = 0;
+let sliderTimer = null;
+let lightboxWasMenuOpen = false;
+
+function updateHeaderState() {
+  header.classList.toggle("scrolled", window.scrollY > 24);
+}
+
+function closeMenu() {
+  body.classList.remove("menu-open");
+  navToggle.setAttribute("aria-expanded", "false");
+}
+
+function openMenu() {
+  body.classList.add("menu-open");
+  navToggle.setAttribute("aria-expanded", "true");
+}
+
+navToggle.addEventListener("click", () => {
+  const expanded = navToggle.getAttribute("aria-expanded") === "true";
+  if (expanded) {
+    closeMenu();
+  } else {
+    openMenu();
+  }
+});
+
+navLinks.forEach((link) => {
+  link.addEventListener("click", () => {
+    closeMenu();
+  });
+});
+
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 860) {
+    closeMenu();
+  }
+});
+
+document.addEventListener("click", (event) => {
+  if (!body.classList.contains("menu-open")) {
+    return;
+  }
+
+  const target = event.target;
+  if (!(target instanceof Element)) {
+    return;
+  }
+
+  if (!siteNav.contains(target) && !navToggle.contains(target) && lightbox.hidden) {
+    closeMenu();
+  }
+});
+
+window.addEventListener("scroll", updateHeaderState, { passive: true });
+updateHeaderState();
+
+const sectionObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) {
+        return;
+      }
+
+      const id = entry.target.getAttribute("id");
+      navLinks.forEach((link) => {
+        const isActive = link.getAttribute("href") === `#${id}`;
+        link.classList.toggle("active", isActive);
+      });
+    });
+  },
+  {
+    threshold: 0.45,
+    rootMargin: "-20% 0px -45% 0px",
+  }
+);
+
+sections.forEach((section) => sectionObserver.observe(section));
+
+const revealObserver = new IntersectionObserver(
+  (entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) {
+        return;
+      }
+
+      entry.target.classList.add("revealed");
+      observer.unobserve(entry.target);
+    });
+  },
+  {
+    threshold: 0.12,
+    rootMargin: "0px 0px -8% 0px",
+  }
+);
+
+revealItems.forEach((item) => revealObserver.observe(item));
+
+function renderLightbox(index) {
+  const item = galleryItems[index];
+  if (!item) {
+    return;
+  }
+
+  const image = item.querySelector("img");
+  const full = item.dataset.full || image.src;
+  const title = item.dataset.title || image.alt;
+
+  currentGalleryIndex = index;
+  lightboxImage.src = full;
+  lightboxImage.alt = image.alt;
+  lightboxCaption.textContent = title;
+}
+
+function openLightbox(index) {
+  lightboxWasMenuOpen = body.classList.contains("menu-open");
+  renderLightbox(index);
+  lightbox.hidden = false;
+  body.classList.add("lightbox-open");
+}
+
+function closeLightbox() {
+  lightbox.hidden = true;
+  lightboxImage.src = "";
+  lightboxCaption.textContent = "";
+  body.classList.remove("lightbox-open");
+
+  if (!lightboxWasMenuOpen) {
+    body.classList.remove("menu-open");
+  }
+}
+
+galleryItems.forEach((item, index) => {
+  item.setAttribute("tabindex", "0");
+
+  item.addEventListener("click", () => openLightbox(index));
+  item.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openLightbox(index);
+    }
+  });
+});
+
+lightboxClose.addEventListener("click", closeLightbox);
+
+lightboxPrev.addEventListener("click", () => {
+  renderLightbox((currentGalleryIndex - 1 + galleryItems.length) % galleryItems.length);
+});
+
+lightboxNext.addEventListener("click", () => {
+  renderLightbox((currentGalleryIndex + 1) % galleryItems.length);
+});
+
+lightbox.addEventListener("click", (event) => {
+  const target = event.target;
+  if (target === lightbox) {
+    closeLightbox();
+  }
+});
+
+function renderSlider() {
+  sliderTrack.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+
+  Array.from(sliderDots.children).forEach((dot, index) => {
+    dot.classList.toggle("active", index === currentSlideIndex);
+    dot.setAttribute("aria-current", index === currentSlideIndex ? "true" : "false");
+  });
+}
+
+function moveSlider(step) {
+  currentSlideIndex = (currentSlideIndex + step + reviewSlides.length) % reviewSlides.length;
+  renderSlider();
+}
+
+function stopSliderAutoplay() {
+  if (sliderTimer) {
+    window.clearInterval(sliderTimer);
+    sliderTimer = null;
+  }
+}
+
+function startSliderAutoplay() {
+  stopSliderAutoplay();
+  sliderTimer = window.setInterval(() => {
+    moveSlider(1);
+  }, 6500);
+}
+
+reviewSlides.forEach((_, index) => {
+  const dot = document.createElement("button");
+  dot.type = "button";
+  dot.className = "slider-dot";
+  dot.setAttribute("aria-label", `Перейти к отзыву ${index + 1}`);
+  dot.addEventListener("click", () => {
+    currentSlideIndex = index;
+    renderSlider();
+    startSliderAutoplay();
+  });
+  sliderDots.appendChild(dot);
+});
+
+sliderPrev.addEventListener("click", () => {
+  moveSlider(-1);
+  startSliderAutoplay();
+});
+
+sliderNext.addEventListener("click", () => {
+  moveSlider(1);
+  startSliderAutoplay();
+});
+
+sliderRoot.addEventListener("mouseenter", stopSliderAutoplay);
+sliderRoot.addEventListener("mouseleave", startSliderAutoplay);
+
+renderSlider();
+startSliderAutoplay();
+
+function showFieldError(field, message) {
+  const wrapper = field.closest(".form-field");
+  const error = wrapper.querySelector(".field-error");
+
+  wrapper.classList.toggle("invalid", Boolean(message));
+  error.textContent = message;
+}
+
+function validateName(value) {
+  return /^[A-Za-zА-Яа-яЁё\s-]{2,}$/.test(value.trim())
+    ? ""
+    : "Введите имя не короче 2 символов.";
+}
+
+function validatePhone(value) {
+  const digits = value.replace(/\D/g, "");
+  return digits.length >= 10 ? "" : "Укажите корректный номер телефона.";
+}
+
+function validateMessage(value) {
+  return value.trim().length >= 12 ? "" : "Добавьте немного деталей о съёмке.";
+}
+
+function validateForm() {
+  const nameField = contactForm.elements.namedItem("name");
+  const phoneField = contactForm.elements.namedItem("phone");
+  const messageField = contactForm.elements.namedItem("message");
+
+  const nameError = validateName(nameField.value);
+  const phoneError = validatePhone(phoneField.value);
+  const messageError = validateMessage(messageField.value);
+
+  showFieldError(nameField, nameError);
+  showFieldError(phoneField, phoneError);
+  showFieldError(messageField, messageError);
+
+  return !nameError && !phoneError && !messageError;
+}
+
+contactForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  formStatus.textContent = "";
+
+  if (!validateForm()) {
+    formStatus.textContent = "Пожалуйста, проверьте поля формы.";
+    return;
+  }
+
+  const submitButton = contactForm.querySelector('button[type="submit"]');
+  submitButton.classList.add("is-loading");
+  submitButton.textContent = "Отправляем...";
+
+  window.setTimeout(() => {
+    contactForm.reset();
+    contactForm.querySelectorAll(".form-field").forEach((field) => field.classList.remove("invalid"));
+    contactForm.querySelectorAll(".field-error").forEach((field) => {
+      field.textContent = "";
+    });
+    formStatus.textContent = "Спасибо! Запрос отправлен. Я свяжусь с вами в ближайшее время.";
+    submitButton.classList.remove("is-loading");
+    submitButton.textContent = "Отправить запрос";
+  }, 900);
+});
+
+["input", "blur"].forEach((eventName) => {
+  contactForm.addEventListener(
+    eventName,
+    (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)) {
+        return;
+      }
+
+      if (target.name === "name") {
+        showFieldError(target, validateName(target.value));
+      }
+
+      if (target.name === "phone") {
+        showFieldError(target, validatePhone(target.value));
+      }
+
+      if (target.name === "message") {
+        showFieldError(target, validateMessage(target.value));
+      }
+    },
+    true
+  );
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !lightbox.hidden) {
+    closeLightbox();
+  }
+
+  if (lightbox.hidden) {
+    return;
+  }
+
+  if (event.key === "ArrowLeft") {
+    renderLightbox((currentGalleryIndex - 1 + galleryItems.length) % galleryItems.length);
+  }
+
+  if (event.key === "ArrowRight") {
+    renderLightbox((currentGalleryIndex + 1) % galleryItems.length);
+  }
+});
+
+</script>
+</body>
+</html>
+
